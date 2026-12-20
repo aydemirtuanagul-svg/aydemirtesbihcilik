@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aydemir Tesbihçilik | Kehribar, Ateş ve Sıkma Tesbihler</title>
-<meta name="description" content="Aydemir Tesbihçilik: kehribar, ateş ve sıkma tesbihler, taraftar tesbihleri ve el emeği kalem işçiliği.">
+<title>Aydemir Tesbihçilik | Kehribar ve Sıkma Tesbihler</title>
+<meta name="description" content="Aydemir Tesbihçilik: orijinal kehribar, sıkma kehribar ve taraftar tesbihleri, el emeği kalem işçiliği.">
 <style>
   :root {
     --krem: #f6f0e4;
@@ -21,6 +21,9 @@
   html { scroll-behavior: smooth; }
   body { font-family: Georgia, 'Times New Roman', serif; background: var(--krem); color: var(--ceviz); line-height: 1.8; }
   img { max-width: 100%; display: block; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--kehribar); outline-offset: 2px;
+  }
 
   header { background: var(--beyaz); border-bottom: 1px solid var(--kum); position: sticky; top: 0; z-index: 100; }
   nav { max-width: 1100px; margin: auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 20px; }
@@ -52,29 +55,27 @@
   .hikaye p { margin-bottom: 18px; font-size: 1.1rem; }
   .imza { font-style: italic; color: var(--ceviz-acik); text-align: right; }
 
-  .urunler { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; }
-  .urun { background: var(--krem); border: 1px solid var(--kum); border-radius: 6px; overflow: hidden; }
-  .urun-foto { height: 250px; background: linear-gradient(160deg, #ead3a0, #d9a550); }
+  .urunler { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+  .urun { background: var(--krem); border: 1px solid var(--kum); border-radius: 6px; overflow: hidden; padding: 0; text-align: left; font-family: inherit; color: inherit; cursor: pointer; width: 100%; }
+  .urun:hover { box-shadow: 0 10px 24px var(--golge); }
+  .urun-foto { height: 300px; background: linear-gradient(160deg, #ead3a0, #d9a550); position: relative; }
   .urun-foto img { width: 100%; height: 100%; object-fit: cover; }
+  .urun-sayi { position: absolute; right: 12px; bottom: 12px; background: rgba(61,44,30,0.8); color: #fff; font-size: 0.85rem; padding: 3px 12px; border-radius: 20px; }
   .urun-metin { padding: 20px 22px 26px; }
   .urun h3 { font-size: 1.3rem; margin-bottom: 8px; }
   .urun p { font-size: 0.98rem; color: var(--ceviz-acik); }
-  .urun .not { display: inline-block; margin-top: 14px; font-size: 0.9rem; color: var(--kehribar-koyu); border-bottom: 1px solid var(--kehribar); }
+  .urun .soz { margin-top: 14px; font-style: italic; color: var(--kehribar-koyu); border-top: 1px solid var(--kum); padding-top: 12px; }
+  .urun .bak { display: block; margin-top: 10px; font-size: 0.9rem; color: var(--ceviz-acik); }
 
   .ozellikler { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 34px; }
   .ozellik { border-left: 3px solid var(--adacayi); padding: 4px 0 4px 20px; }
   .ozellik h3 { font-size: 1.15rem; margin-bottom: 6px; }
   .ozellik p { font-size: 0.97rem; color: var(--ceviz-acik); }
 
-  .emek { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-  .emek-foto { height: 380px; border-radius: 6px; overflow: hidden; background: linear-gradient(160deg, #d8c7a4, #b79a62); box-shadow: 0 10px 26px var(--golge); }
-  .emek-foto img { width: 100%; height: 100%; object-fit: cover; }
+  .emek { max-width: 720px; margin: auto; text-align: center; }
   .emek h3 { font-size: 1.6rem; margin-bottom: 14px; }
-  .emek p { margin-bottom: 14px; }
-
-  .galeri { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
-  .galeri div { height: 210px; border-radius: 6px; overflow: hidden; background: linear-gradient(160deg, #ead3a0, #cfa05a); }
-  .galeri img { width: 100%; height: 100%; object-fit: cover; }
+  .emek p { margin-bottom: 14px; font-size: 1.08rem; }
+  .emek .soz-buyuk { font-size: 1.3rem; font-style: italic; color: var(--kehribar-koyu); margin: 26px 0; }
 
   .sss { max-width: 760px; margin: auto; }
   details { background: var(--krem); border: 1px solid var(--kum); border-radius: 6px; padding: 16px 20px; margin-bottom: 14px; }
@@ -95,17 +96,27 @@
   footer { background: var(--ceviz); color: var(--kum); text-align: center; padding: 36px 20px; font-size: 0.95rem; }
   footer a { color: #f1d9a8; text-decoration: none; }
 
+  /* FOTOĞRAF BÜYÜTME */
+  .perde { display: none; position: fixed; inset: 0; background: rgba(40, 28, 18, 0.94); z-index: 1000; align-items: center; justify-content: center; flex-direction: column; padding: 20px; }
+  .perde.acik { display: flex; }
+  .perde-baslik { color: #f1d9a8; font-size: 1.2rem; margin-bottom: 12px; text-align: center; }
+  .perde-foto { max-width: 100%; max-height: 72vh; border-radius: 6px; object-fit: contain; }
+  .perde-alt { margin-top: 14px; display: flex; align-items: center; gap: 20px; color: #fff; }
+  .perde button { background: var(--kehribar); color: #fff; border: none; border-radius: 30px; padding: 10px 22px; font-size: 1rem; font-family: inherit; cursor: pointer; }
+  .perde button:hover { background: var(--kehribar-koyu); }
+  .perde .kapat { position: absolute; top: 16px; right: 16px; }
+
   @media (max-width: 800px) {
     .hero { grid-template-columns: 1fr; padding: 50px 20px; }
     .hero h1 { font-size: 2.3rem; }
     .hero-gorsel { order: -1; max-width: 320px; margin: auto; }
-    .emek { grid-template-columns: 1fr; }
-    .emek-foto { height: 280px; }
     h2 { font-size: 1.7rem; }
     .menu { gap: 2px 14px; }
     .menu a { font-size: 0.9rem; }
     .form-kutu { padding: 22px; }
+    .urun-foto { height: 260px; }
   }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -117,7 +128,6 @@
       <a href="#hikaye">Hikâyemiz</a>
       <a href="#koleksiyon">Koleksiyon</a>
       <a href="#emek">Kalem İşçiliği</a>
-      <a href="#galeri">Galeri</a>
       <a href="#sss">Sık Sorulanlar</a>
       <a href="#iletisim">İletişim</a>
     </div>
@@ -127,12 +137,12 @@
 <div class="hero" id="ust">
   <div>
     <h1>Elin tanıdığı tesbih.</h1>
-    <p>Kehribar, ateş ve sıkma tesbihler. Rahat çekimli, zarif duruşlu ve babamızın kalem işçiliğiyle süslenmiş.</p>
+    <p>Orijinal kehribar, sıkma kehribar ve taraftar tesbihleri. Rahat çekimli, sıcacık dokulu, babamızın kalem işçiliğiyle süslenmiş.</p>
     <a class="btn" href="#koleksiyon">Koleksiyonu gör</a>
     <a class="btn hafif" href="#iletisim">Sipariş ver</a>
   </div>
   <div class="hero-gorsel">
-    <img src="images/kapak.jpg" alt="Aydemir Tesbihçilik kehribar tesbih" onerror="this.style.display='none'">
+    <img src="orjinalkehribar1.jpg" alt="Orijinal kehribar tesbih" onerror="this.style.display='none'">
   </div>
 </div>
 
@@ -140,9 +150,10 @@
   <h2>Hikâyemiz</h2>
   <div class="cizgi"></div>
   <div class="hikaye">
-    <p>Yolculuğumuz 2020 yılında, toptancılardan tesbih alarak başladı. İlk başta sadece merak vardı. Sonra renkler, imameler ve işçilik dikkatimizi çekmeye başladı. Merak, zamanla tutkuya dönüştü.</p>
-    <p>En sevdiğimiz tesbih türü kehribar oldu. Elinize aldığınızda rahat çekiliyor, dokunuşu yumuşak, duruşu zarif. Rengi de gözü yormayan, içinizi ısıtan bir tonda.</p>
-    <p>Bugün Aydemir Tesbihçilik olarak amacımız bu keyfi sizinle paylaşmak. Her tesbihi özenle seçiyor, gerektiğinde üzerine el emeğiyle kalem işçiliği yapıyoruz.</p>
+    <p>Her şey 2020'de, küçük bir merakla başladı. Toptancılardan birkaç tesbih aldık, sadece bakmak için. Elimize alıp çevirdikçe renklerine, imamelerine, tanelerinin dizilişine takıldık kaldık.</p>
+    <p>Sonra fark ettik ki bu iş bizim için bir uğraştan fazlası. Kehribarı elinize aldığınızda önce hafifliğini, sonra sıcaklığını hissedersiniz. Çektikçe rahatlatır, uzun süre tutsanız da yormaz. İşte bizi bu işe bağlayan şey buydu.</p>
+    <p>Bugün ailece, evimizin sıcaklığıyla bu işi yapıyoruz. Her tesbihi tek tek seçiyor, bakıyor, elimizde çeviriyoruz. Babamız da kalem işçiliğiyle ona kendi dokunuşunu katıyor. Bir tesbih alırken sadece bir ürün değil, bir parça emek ve sevgi de almanızı istiyoruz.</p>
+    <p>Sizi de bu keyfe ortak etmek istiyoruz. Hoş geldiniz.</p>
     <p class="imza">Aydemir ailesi</p>
   </div>
 </section>
@@ -151,40 +162,48 @@
   <div class="icerik">
     <h2>Koleksiyonumuz</h2>
     <div class="cizgi"></div>
-    <p class="alt-baslik">Her ele ve her zevke uygun tesbihler</p>
+    <p class="alt-baslik">Fotoğraflara dokunun, hepsini büyük görün</p>
     <div class="urunler">
-      <div class="urun">
-        <div class="urun-foto"><img src="images/kehribar.jpg" alt="Kehribar tesbih" onerror="this.style.display='none'"></div>
-        <div class="urun-metin">
-          <h3>Kehribar tesbih</h3>
-          <p>Hafif, sıcak dokulu ve zarif. Uzun süre elde tutulsa da yormaz, çekimi çok rahattır.</p>
-          <span class="not">En çok sevdiğimiz</span>
+
+      <button class="urun" type="button" data-galeri="kehribar">
+        <div class="urun-foto">
+          <img src="orjinalkehribar1.jpg" alt="Orijinal kehribar tesbih" onerror="this.style.display='none'">
+          <span class="urun-sayi">2 fotoğraf</span>
         </div>
-      </div>
-      <div class="urun">
-        <div class="urun-foto"><img src="images/ates.jpg" alt="Ateş tesbih" onerror="this.style.display='none'"></div>
         <div class="urun-metin">
-          <h3>Ateş tesbih</h3>
-          <p>Canlı desenli ve dikkat çekici. Işıkta rengi değişen, her elde güzel duran bir seçim.</p>
-          <span class="not">Desenli</span>
+          <h3>Orijinal kehribar</h3>
+          <p>Hafif, sıcak dokulu ve zarif. Elde uzun süre tutulsa da yormaz, çekimi çok rahattır.</p>
+          <p class="soz">"Kehribar, zamanın elde bıraktığı sıcaklıktır."</p>
+          <span class="bak">Fotoğrafları gör</span>
         </div>
-      </div>
-      <div class="urun">
-        <div class="urun-foto"><img src="images/sikma.jpg" alt="Sıkma tesbih" onerror="this.style.display='none'"></div>
+      </button>
+
+      <button class="urun" type="button" data-galeri="sikma">
+        <div class="urun-foto">
+          <img src="sıkmakehribar1.jpg" alt="Sıkma kehribar tesbih" onerror="this.style.display='none'">
+          <span class="urun-sayi">4 fotoğraf</span>
+        </div>
         <div class="urun-metin">
-          <h3>Sıkma tesbih</h3>
-          <p>Sade çizgili, sağlam ve gün boyu kullanıma uygun. Klasik tesbih sevenlere göre.</p>
-          <span class="not">Klasik</span>
+          <h3>Sıkma kehribar</h3>
+          <p>Sıkma işçiliğiyle hazırlanmış, sağlam ve gün boyu kullanıma uygun. Sade ve şık duruşuyla her ele yakışır.</p>
+          <p class="soz">"Her tane bir sabır, her tur bir huzur."</p>
+          <span class="bak">Fotoğrafları gör</span>
         </div>
-      </div>
-      <div class="urun">
-        <div class="urun-foto"><img src="images/taraftar.jpg" alt="Taraftar tesbihi" onerror="this.style.display='none'"></div>
+      </button>
+
+      <button class="urun" type="button" data-galeri="taraftar">
+        <div class="urun-foto">
+          <img src="taraftar.jpg" alt="Taraftar tesbihi" onerror="this.style.display='none'">
+          <span class="urun-sayi">4 fotoğraf</span>
+        </div>
         <div class="urun-metin">
           <h3>Taraftar tesbihleri</h3>
           <p>Tuttuğunuz takımın renkleriyle, size özel hazırlanır. Hediye için de çok uygundur.</p>
-          <span class="not">Kişiye özel</span>
+          <p class="soz">"Renkleri kalbinde, tesbihi elinde taşı."</p>
+          <span class="bak">Fotoğrafları gör</span>
         </div>
-      </div>
+      </button>
+
     </div>
   </div>
 </section>
@@ -206,99 +225,80 @@
     <h2>Kalem İşçiliği</h2>
     <div class="cizgi"></div>
     <div class="emek">
-      <div class="emek-foto">
-        <img src="images/kalem-iscilik.jpg" alt="Tesbih üzerinde kalem işçiliği" onerror="this.style.display='none'">
-      </div>
-      <div>
-        <h3>Babamızın elinden</h3>
-        <p>Tesbihlerin üzerindeki ince kalem işçiliği babamızın elinden çıkar. Her çizgi dikkatle, acele edilmeden işlenir.</p>
-        <p>Bu yüzden iki tesbih asla birebir aynı olmaz. Sizin tesbihiniz, dünyada sadece sizin elinizdeki tesbihtir.</p>
-        <p>Taraftar tesbihlerinde takımınızın renklerini ve istediğiniz detayları da işleyebiliriz.</p>
-        <a class="btn" href="#iletisim">Özel istek için yazın</a>
-      </div>
+      <h3>Babamızın elinden</h3>
+      <p>Tesbihlerin üzerindeki ince kalem işçiliği babamızın elinden çıkar. Her çizgi dikkatle, acele edilmeden işlenir.</p>
+      <p class="soz-buyuk">"Emekle işlenen şey, sahibini bulur."</p>
+      <p>Bu yüzden iki tesbih asla birebir aynı olmaz. Sizin tesbihiniz, dünyada sadece sizin elinizdeki tesbihtir. Taraftar tesbihlerinde takımınızın renklerini ve istediğiniz detayları da işleyebiliriz.</p>
+      <a class="btn" href="#iletisim">Özel istek için yazın</a>
     </div>
   </div>
 </section>
 
-<section id="galeri">
-  <h2>Galeri</h2>
+<section id="sss">
+  <h2>Sık Sorulanlar</h2>
   <div class="cizgi"></div>
-  <p class="alt-baslik">Elimizden çıkan bazı tesbihler</p>
-  <div class="galeri">
-    <div><img src="images/galeri1.jpg" alt="Tesbih fotoğrafı 1" onerror="this.style.display='none'"></div>
-    <div><img src="images/galeri2.jpg" alt="Tesbih fotoğrafı 2" onerror="this.style.display='none'"></div>
-    <div><img src="images/galeri3.jpg" alt="Tesbih fotoğrafı 3" onerror="this.style.display='none'"></div>
-    <div><img src="images/galeri4.jpg" alt="Tesbih fotoğrafı 4" onerror="this.style.display='none'"></div>
-    <div><img src="images/galeri5.jpg" alt="Tesbih fotoğrafı 5" onerror="this.style.display='none'"></div>
-    <div><img src="images/galeri6.jpg" alt="Tesbih fotoğrafı 6" onerror="this.style.display='none'"></div>
+  <div class="sss">
+    <details>
+      <summary>Nasıl sipariş verebilirim?</summary>
+      <p>Instagram hesabımıza mesaj atabilir ya da bu sayfadaki formu doldurabilirsiniz. Beğendiğiniz tesbihi yazın, detayları birlikte netleştirelim.</p>
+    </details>
+    <details>
+      <summary>Taraftar tesbihi istediğim takıma göre yapılır mı?</summary>
+      <p>Evet. Takımınızın renklerini söyleyin, ona göre hazırlayalım. Kalem işçiliği ile de özelleştirebiliriz.</p>
+    </details>
+    <details>
+      <summary>Kehribar tesbihin özelliği nedir?</summary>
+      <p>Kehribar tesbihler hafiftir ve elde sıcak bir his verir. Uzun süre kullanımda bile yormaz.</p>
+    </details>
+    <details>
+      <summary>Ürünleri önceden fotoğraftan görebilir miyim?</summary>
+      <p>Elbette. Koleksiyondaki kutulara dokunarak fotoğrafları büyük görebilirsiniz. İsterseniz Instagram'dan ek fotoğraf da göndeririz.</p>
+    </details>
+    <details>
+      <summary>Fiyatları nereden öğrenebilirim?</summary>
+      <p>Fiyat bilgisi için bize Instagram'dan ya da aşağıdaki formdan yazın, size hemen dönüş yapalım.</p>
+    </details>
   </div>
 </section>
 
-<section id="sss" class="zemin">
+<section id="iletisim" class="iletisim zemin">
   <div class="icerik">
-    <h2>Sık Sorulanlar</h2>
+    <h2>Sipariş ve İletişim</h2>
     <div class="cizgi"></div>
-    <div class="sss">
-      <details>
-        <summary>Nasıl sipariş verebilirim?</summary>
-        <p>Instagram hesabımıza mesaj atabilir ya da bu sayfadaki formu doldurabilirsiniz. Beğendiğiniz tesbihi yazın, detayları birlikte netleştirelim.</p>
-      </details>
-      <details>
-        <summary>Taraftar tesbihi istediğim takıma göre yapılır mı?</summary>
-        <p>Evet. Takımınızın renklerini söyleyin, ona göre hazırlayalım. Kalem işçiliği ile de özelleştirebiliriz.</p>
-      </details>
-      <details>
-        <summary>Kehribar tesbihin özelliği nedir?</summary>
-        <p>Kehribar tesbihler hafiftir ve elde sıcak bir his verir. Uzun süre kullanımda bile yormaz.</p>
-      </details>
-      <details>
-        <summary>Ürünleri önceden fotoğraftan görebilir miyim?</summary>
-        <p>Elbette. Instagram sayfamızda ve galeride güncel fotoğrafları görebilirsiniz. İsterseniz ek fotoğraf da göndeririz.</p>
-      </details>
-      <details>
-        <summary>Fiyatları nereden öğrenebilirim?</summary>
-        <p>Fiyat bilgisi için bize Instagram'dan ya da aşağıdaki formdan yazın, size hemen dönüş yapalım.</p>
-      </details>
+    <p>Sipariş vermek, fiyat sormak veya yeni modelleri görmek için bize Instagram'dan yazın ya da aşağıdaki formu doldurun. En kısa sürede dönüş yaparız.</p>
+    <a class="btn" href="https://www.instagram.com/adnan_aydemir57" target="_blank" rel="noopener">Instagram'dan sipariş ver</a>
+    <p style="margin-top:10px; font-size:0.95rem; color:var(--ceviz-acik);">Instagram: @adnan_aydemir57</p>
+
+    <div class="form-kutu">
+      <h3>Bize mesaj gönderin</h3>
+      <!-- BURAYA_FORM_KODUNU_YAZ yerine formspree.io'dan aldığın kodu yaz -->
+      <form id="iletisim-formu" action="https://formspree.io/f/BURAYA_FORM_KODUNU_YAZ" method="POST">
+        <label for="isim">Adınız soyadınız</label>
+        <input type="text" id="isim" name="isim" placeholder="Adınızı yazın" required>
+
+        <label for="eposta">E-posta adresiniz</label>
+        <input type="email" id="eposta" name="email" placeholder="ornek@mail.com" required>
+
+        <label for="telefon">Telefon (isteğe bağlı)</label>
+        <input type="tel" id="telefon" name="telefon" placeholder="05xx xxx xx xx">
+
+        <label for="konu">Konu</label>
+        <select id="konu" name="konu">
+          <option value="Bilgi almak istiyorum">Bilgi almak istiyorum</option>
+          <option value="Sipariş vermek istiyorum">Sipariş vermek istiyorum</option>
+          <option value="Taraftar tesbihi">Taraftar tesbihi</option>
+          <option value="Kalem işçiliği">Kalem işçiliği</option>
+          <option value="Diğer">Diğer</option>
+        </select>
+
+        <label for="mesaj">Mesajınız</label>
+        <textarea id="mesaj" name="mesaj" placeholder="Merak ettiğiniz her şeyi yazabilirsiniz" required></textarea>
+
+        <button class="btn" type="submit">Mesajı gönder</button>
+        <p class="form-not">Mesajınıza e-posta veya telefonla dönüş yaparız.</p>
+        <p id="form-durum" role="status"></p>
+      </form>
     </div>
-  </div>
-</section>
-
-<section id="iletisim" class="iletisim">
-  <h2>Sipariş ve İletişim</h2>
-  <div class="cizgi"></div>
-  <p>Sipariş vermek, fiyat sormak veya yeni modelleri görmek için bize Instagram'dan yazın ya da aşağıdaki formu doldurun. En kısa sürede dönüş yaparız.</p>
-  <a class="btn" href="https://www.instagram.com/adnan_aydemir57" target="_blank" rel="noopener">Instagram'dan sipariş ver</a>
-  <p style="margin-top:10px; font-size:0.95rem; color:var(--ceviz-acik);">Instagram: @adnan_aydemir57</p>
-
-  <div class="form-kutu">
-    <h3>Bize mesaj gönderin</h3>
-    <!-- BURAYA_FORM_KODUNU_YAZ yerine formspree.io'dan aldığın kodu yaz -->
-    <form id="iletisim-formu" action="https://formspree.io/f/BURAYA_FORM_KODUNU_YAZ" method="POST">
-      <label for="isim">Adınız soyadınız</label>
-      <input type="text" id="isim" name="isim" placeholder="Adınızı yazın" required>
-
-      <label for="eposta">E-posta adresiniz</label>
-      <input type="email" id="eposta" name="email" placeholder="ornek@mail.com" required>
-
-      <label for="telefon">Telefon (isteğe bağlı)</label>
-      <input type="tel" id="telefon" name="telefon" placeholder="05xx xxx xx xx">
-
-      <label for="konu">Konu</label>
-      <select id="konu" name="konu">
-        <option value="Bilgi almak istiyorum">Bilgi almak istiyorum</option>
-        <option value="Sipariş vermek istiyorum">Sipariş vermek istiyorum</option>
-        <option value="Taraftar tesbihi">Taraftar tesbihi</option>
-        <option value="Kalem işçiliği">Kalem işçiliği</option>
-        <option value="Diğer">Diğer</option>
-      </select>
-
-      <label for="mesaj">Mesajınız</label>
-      <textarea id="mesaj" name="mesaj" placeholder="Merak ettiğiniz her şeyi yazabilirsiniz" required></textarea>
-
-      <button class="btn" type="submit">Mesajı gönder</button>
-      <p class="form-not">Mesajınıza e-posta veya telefonla dönüş yaparız.</p>
-      <p id="form-durum" role="status"></p>
-    </form>
   </div>
 </section>
 
@@ -307,7 +307,79 @@
   <p><a href="https://www.instagram.com/adnan_aydemir57" target="_blank" rel="noopener">@adnan_aydemir57</a></p>
 </footer>
 
+<!-- FOTOĞRAF BÜYÜTME PENCERESİ -->
+<div class="perde" id="perde" role="dialog" aria-modal="true" aria-label="Fotoğraf görüntüleyici">
+  <button class="kapat" id="kapat" type="button">Kapat</button>
+  <div class="perde-baslik" id="perde-baslik"></div>
+  <img class="perde-foto" id="perde-foto" src="" alt="">
+  <div class="perde-alt">
+    <button id="onceki" type="button">Önceki</button>
+    <span id="sayac"></span>
+    <button id="sonraki" type="button">Sonraki</button>
+  </div>
+</div>
+
 <script>
+  // FOTOĞRAF GALERİLERİ
+  var galeriler = {
+    kehribar: {
+      baslik: 'Orijinal kehribar',
+      fotolar: ['orjinalkehribar1.jpg', 'orjinalkehribar2.jpg']
+    },
+    sikma: {
+      baslik: 'Sıkma kehribar',
+      fotolar: ['sıkmakehribar1.jpg', 'sıkmakehribar2.jpg', 'sıkmakehribar3.jpg', 'sıkmakehribar4.jpg']
+    },
+    taraftar: {
+      baslik: 'Taraftar tesbihleri',
+      fotolar: ['taraftar.jpg', 'taraftar2.jpg', 'taraftar3.jpg', 'taraftar4.jpg']
+    }
+  };
+
+  var perde = document.getElementById('perde');
+  var perdeFoto = document.getElementById('perde-foto');
+  var perdeBaslik = document.getElementById('perde-baslik');
+  var sayac = document.getElementById('sayac');
+  var aktif = null;
+  var sira = 0;
+
+  function goster() {
+    var g = galeriler[aktif];
+    perdeFoto.src = g.fotolar[sira];
+    perdeFoto.alt = g.baslik + ' fotoğraf ' + (sira + 1);
+    perdeBaslik.textContent = g.baslik;
+    sayac.textContent = (sira + 1) + ' / ' + g.fotolar.length;
+  }
+  function ac(ad) { aktif = ad; sira = 0; goster(); perde.classList.add('acik'); }
+  function kapat() { perde.classList.remove('acik'); }
+  function sonraki() { sira = (sira + 1) % galeriler[aktif].fotolar.length; goster(); }
+  function onceki() { var n = galeriler[aktif].fotolar.length; sira = (sira - 1 + n) % n; goster(); }
+
+  var kartlar = document.querySelectorAll('.urun');
+  for (var i = 0; i < kartlar.length; i++) {
+    kartlar[i].addEventListener('click', function () { ac(this.getAttribute('data-galeri')); });
+  }
+  document.getElementById('kapat').addEventListener('click', kapat);
+  document.getElementById('sonraki').addEventListener('click', sonraki);
+  document.getElementById('onceki').addEventListener('click', onceki);
+  perde.addEventListener('click', function (e) { if (e.target === perde) kapat(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!perde.classList.contains('acik')) return;
+    if (e.key === 'Escape') kapat();
+    if (e.key === 'ArrowRight') sonraki();
+    if (e.key === 'ArrowLeft') onceki();
+  });
+
+  // Telefonda parmakla kaydırma
+  var baslangicX = 0;
+  perde.addEventListener('touchstart', function (e) { baslangicX = e.changedTouches[0].clientX; });
+  perde.addEventListener('touchend', function (e) {
+    var fark = e.changedTouches[0].clientX - baslangicX;
+    if (Math.abs(fark) > 50) { if (fark < 0) sonraki(); else onceki(); }
+  });
+
+  // İLETİŞİM FORMU
   var form = document.getElementById('iletisim-formu');
   var durum = document.getElementById('form-durum');
   form.addEventListener('submit', function (e) {
