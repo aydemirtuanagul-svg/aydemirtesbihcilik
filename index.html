@@ -67,6 +67,40 @@
   .urun .soz { margin-top: 14px; font-style: italic; color: var(--kehribar-koyu); border-top: 1px solid var(--kum); padding-top: 12px; }
   .urun .bak { display: block; margin-top: 10px; font-size: 0.9rem; color: var(--ceviz-acik); }
 
+  /* TOPLU KOLEKSİYON (Küçük 't' ile başlayan 15 FOTOĞRAF) */
+  .toplu-galeri {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    background: var(--beyaz);
+    border: 1px solid var(--kum);
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 8px 22px var(--golge);
+  }
+  .toplu-kart {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border: 1px solid var(--kum);
+    border-radius: 8px;
+    overflow: hidden;
+    padding: 0;
+    cursor: pointer;
+    background: linear-gradient(160deg, #ead3a0, #c4862a);
+  }
+  .toplu-kart img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s ease; }
+  .toplu-kart:hover img { transform: scale(1.05); }
+  .toplu-etiket {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    background: rgba(61, 44, 30, 0.82);
+    color: #fff;
+    font-size: 0.78rem;
+    padding: 2px 9px;
+    border-radius: 14px;
+  }
+
   .ozellikler { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 34px; }
   .ozellik { border-left: 3px solid var(--adacayi); padding: 4px 0 4px 20px; }
   .ozellik h3 { font-size: 1.15rem; margin-bottom: 6px; }
@@ -84,6 +118,7 @@
 
   .iletisim { text-align: center; }
   .iletisim > p { max-width: 560px; margin: 0 auto 18px; }
+  .iletisim-baglantilar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 10px; }
   .form-kutu { max-width: 640px; margin: 34px auto 0; background: var(--beyaz); border: 1px solid var(--kum); border-radius: 8px; padding: 32px; text-align: left; box-shadow: 0 8px 22px var(--golge); }
   .form-kutu h3 { text-align: center; margin-bottom: 22px; font-size: 1.4rem; }
   .form-kutu label { display: block; margin-bottom: 6px; font-weight: bold; font-size: 0.95rem; }
@@ -106,6 +141,9 @@
   .perde button:hover { background: var(--kehribar-koyu); }
   .perde .kapat { position: absolute; top: 16px; right: 16px; }
 
+  @media (max-width: 900px) {
+    .toplu-galeri { grid-template-columns: repeat(2, 1fr); }
+  }
   @media (max-width: 800px) {
     .hero { grid-template-columns: 1fr; padding: 50px 20px; }
     .hero h1 { font-size: 2.3rem; }
@@ -127,6 +165,7 @@
     <div class="menu">
       <a href="#hikaye">Hikâyemiz</a>
       <a href="#koleksiyon">Koleksiyon</a>
+      <a href="#genel-koleksiyon">15'li Galeri</a>
       <a href="#emek">Kalem İşçiliği</a>
       <a href="#sss">Sık Sorulanlar</a>
       <a href="#iletisim">İletişim</a>
@@ -204,7 +243,44 @@
         </div>
       </button>
 
+      <button class="urun" type="button" data-galeri="ozel">
+        <div class="urun-foto">
+          <img src="tesbih3.jpg" alt="Özel seri tesbihler" onerror="this.style.display='none'">
+          <span class="urun-sayi">5 fotoğraf</span>
+        </div>
+        <div class="urun-metin">
+          <h3>Özel seri tesbihler</h3>
+          <p>Yeni eklenen seçkiler ve kalem işçiliği detayları tek bir seride bir arada.</p>
+          <p class="soz">"Her çizgi bir ustalık, her tane bir hatıra."</p>
+          <span class="bak">Fotoğrafları gör</span>
+        </div>
+      </button>
+
     </div>
+  </div>
+</section>
+
+<!-- TEK KOLEKSİYON İÇİNDE 15 FOTOĞRAF -->
+<section id="genel-koleksiyon">
+  <h2>Vitrin Koleksiyonu</h2>
+  <div class="cizgi"></div>
+  <p class="alt-baslik">Küçük harfle başlayan 15 tesbih fotoğrafı bir arada — büyük görmek için herhangi birine dokunun</p>
+  <div class="toplu-galeri">
+    <button class="toplu-kart" type="button" data-vitrin-index="0"><img src="orjinalkehribar1.jpg" alt="Orijinal kehribar 1" onerror="this.style.display='none'"><span class="toplu-etiket">01</span></button>
+    <button class="toplu-kart" type="button" data-vitrin-index="1"><img src="orjinalkehribar2.jpg" alt="Orijinal kehribar 2" onerror="this.style.display='none'"><span class="toplu-etiket">02</span></button>
+    <button class="toplu-kart" type="button" data-vitrin-index="2"><img src="sıkmakehribar1.jpg" alt="Sıkma kehribar 1" onerror="this.style.display='none'"><span class="toplu-etiket">03</span></button>
+    <button class="toplu-kart" type="button" data-vitrin-index="3"><img src="sıkmakehribar2.jpg" alt="Sıkma kehribar 2" onerror="this.style.display='none'"><span class="toplu-etiket">04</span></button>
+    <button class="toplu-kart" type="button" data-vitrin-index="4"><img src="sıkmakehribar3.jpg" alt="Sıkma kehribar 3" onerror="this.style.display='none'"><span class="toplu-etiket">05</span></button>
+    <button class="toplu-kart" type="button" data-vitrin-index="5"><img src="sıkmakehribar4.jpg" alt="Sıkma kehribar 4" onerror="this.style.display='none'"><span class="toplu-etiket">06</span></button>
+    <button class="toplu-kart" type="button" data-vitrin-index="6"><img src="taraftar.jpg" alt="Taraftar tesbihi 1" onerror="this.style.display='none'"><span class="toplu-etiket">07</span></button>
+    <button class="toplu-kart" type="button" data-vitrin-index="7"><img src="taraftar2.jpg" alt="Taraftar tesbihi 2" onerror="this.style.display='none'"><span class="toplu-etiket">08</span></button>
+    <button class="toplu-kart" type="button" data-vitrin-index="8"><img src="taraftar3.jpg" alt="Taraftar tesbihi 3" onerror="this.style.display='none'"><span class="toplu-etiket">09</span></button>
+    <button class="toplu-kart" type="button" data-vitrin-index="9"><img src="taraftar4.jpg" alt="Taraftar tesbihi 4" onerror="this.style.display='none'"><span class="toplu-etiket">10</span></button>
+    <button class="toplu-kart" type="button" data-vitrin-index="10"><img src="tesbih3.jpg" alt="Tesbih 3" onerror="this.style.display='none'"><span class="toplu-etiket">11</span></button>
+    <button class="toplu-kart" type="button" data-vitrin-index="11"><img src="tesbih6.jpg" alt="Tesbih 6" onerror="this.style.display='none'"><span class="toplu-etiket">12</span></button>
+    <button class="toplu-kart" type="button" data-vitrin-index="12"><img src="tesbih7.jpg" alt="Tesbih 7" onerror="this.style.display='none'"><span class="toplu-etiket">13</span></button>
+    <button class="toplu-kart" type="button" data-vitrin-index="13"><img src="tesbih8.jpg" alt="Tesbih 8" onerror="this.style.display='none'"><span class="toplu-etiket">14</span></button>
+    <button class="toplu-kart" type="button" data-vitrin-index="14"><img src="tesbih9.jpg" alt="Tesbih 9" onerror="this.style.display='none'"><span class="toplu-etiket">15</span></button>
   </div>
 </section>
 
@@ -240,7 +316,7 @@
   <div class="sss">
     <details>
       <summary>Nasıl sipariş verebilirim?</summary>
-      <p>Instagram hesabımıza mesaj atabilir ya da bu sayfadaki formu doldurabilirsiniz. Beğendiğiniz tesbihi yazın, detayları birlikte netleştirelim.</p>
+      <p>Instagram hesabımıza mesaj atabilir, telefonla arayabilir ya da bu sayfadaki formu doldurabilirsiniz. Beğendiğiniz tesbihi yazın, detayları birlikte netleştirelim.</p>
     </details>
     <details>
       <summary>Taraftar tesbihi istediğim takıma göre yapılır mı?</summary>
@@ -265,13 +341,16 @@
   <div class="icerik">
     <h2>Sipariş ve İletişim</h2>
     <div class="cizgi"></div>
-    <p>Sipariş vermek, fiyat sormak veya yeni modelleri görmek için bize Instagram'dan yazın ya da aşağıdaki formu doldurun. En kısa sürede dönüş yaparız.</p>
-    <a class="btn" href="https://www.instagram.com/adnan_aydemir57" target="_blank" rel="noopener">Instagram'dan sipariş ver</a>
-    <p style="margin-top:10px; font-size:0.95rem; color:var(--ceviz-acik);">Instagram: @adnan_aydemir57</p>
+    <p>Sipariş vermek, fiyat sormak veya yeni modelleri görmek için bizi arayın, Instagram'dan yazın ya da aşağıdaki formu doldurun.</p>
+    <div class="iletisim-baglantilar">
+      <!-- Babanın gerçek numarasını tel: ve görünen metinde güncelle -->
+      <a class="btn" href="tel:+905XXXXXXXXX">Telefonla ara</a>
+      <a class="btn hafif" href="https://www.instagram.com/adnan_aydemir57" target="_blank" rel="noopener">Instagram'dan sipariş ver</a>
+    </div>
+    <p style="margin-top:10px; font-size:0.95rem; color:var(--ceviz-acik);">Telefon (Adnan Aydemir): 05XX XXX XX XX &middot; Instagram: @adnan_aydemir57</p>
 
     <div class="form-kutu">
       <h3>Bize mesaj gönderin</h3>
-      <!-- BURAYA_FORM_KODUNU_YAZ yerine formspree.io'dan aldığın kodu yaz -->
       <form id="iletisim-formu" action="https://formspree.io/f/BURAYA_FORM_KODUNU_YAZ" method="POST">
         <label for="isim">Adınız soyadınız</label>
         <input type="text" id="isim" name="isim" placeholder="Adınızı yazın" required>
@@ -304,7 +383,10 @@
 
 <footer>
   <p>&copy; 2026 Aydemir Tesbihçilik. Tüm hakları saklıdır.</p>
-  <p><a href="https://www.instagram.com/adnan_aydemir57" target="_blank" rel="noopener">@adnan_aydemir57</a></p>
+  <p>
+    <a href="tel:+905XXXXXXXXX">05XX XXX XX XX</a> &middot;
+    <a href="https://www.instagram.com/adnan_aydemir57" target="_blank" rel="noopener">@adnan_aydemir57</a>
+  </p>
 </footer>
 
 <!-- FOTOĞRAF BÜYÜTME PENCERESİ -->
@@ -320,7 +402,6 @@
 </div>
 
 <script>
-  // FOTOĞRAF GALERİLERİ
   var galeriler = {
     kehribar: {
       baslik: 'Orijinal kehribar',
@@ -333,6 +414,21 @@
     taraftar: {
       baslik: 'Taraftar tesbihleri',
       fotolar: ['taraftar.jpg', 'taraftar2.jpg', 'taraftar3.jpg', 'taraftar4.jpg']
+    },
+    ozel: {
+      baslik: 'Özel seri tesbihler',
+      fotolar: [
+        'tesbih3.jpg', 'tesbih6.jpg', 'tesbih7.jpg', 'tesbih8.jpg', 'tesbih9.jpg'
+      ]
+    },
+    vitrin: {
+      baslik: 'Vitrin Koleksiyonu (15 Fotoğraf)',
+      fotolar: [
+        'orjinalkehribar1.jpg', 'orjinalkehribar2.jpg',
+        'sıkmakehribar1.jpg', 'sıkmakehribar2.jpg', 'sıkmakehribar3.jpg', 'sıkmakehribar4.jpg',
+        'taraftar.jpg', 'taraftar2.jpg', 'taraftar3.jpg', 'taraftar4.jpg',
+        'tesbih3.jpg', 'tesbih6.jpg', 'tesbih7.jpg', 'tesbih8.jpg', 'tesbih9.jpg'
+      ]
     }
   };
 
@@ -350,15 +446,27 @@
     perdeBaslik.textContent = g.baslik;
     sayac.textContent = (sira + 1) + ' / ' + g.fotolar.length;
   }
-  function ac(ad) { aktif = ad; sira = 0; goster(); perde.classList.add('acik'); }
+  function ac(ad, baslangicSira) {
+    aktif = ad;
+    sira = typeof baslangicSira === 'number' ? baslangicSira : 0;
+    goster();
+    perde.classList.add('acik');
+  }
   function kapat() { perde.classList.remove('acik'); }
   function sonraki() { sira = (sira + 1) % galeriler[aktif].fotolar.length; goster(); }
   function onceki() { var n = galeriler[aktif].fotolar.length; sira = (sira - 1 + n) % n; goster(); }
 
   var kartlar = document.querySelectorAll('.urun');
   for (var i = 0; i < kartlar.length; i++) {
-    kartlar[i].addEventListener('click', function () { ac(this.getAttribute('data-galeri')); });
+    kartlar[i].addEventListener('click', function () { ac(this.getAttribute('data-galeri'), 0); });
   }
+  var vitrinKartlar = document.querySelectorAll('.toplu-kart');
+  for (var j = 0; j < vitrinKartlar.length; j++) {
+    vitrinKartlar[j].addEventListener('click', function () {
+      ac('vitrin', parseInt(this.getAttribute('data-vitrin-index'), 10) || 0);
+    });
+  }
+
   document.getElementById('kapat').addEventListener('click', kapat);
   document.getElementById('sonraki').addEventListener('click', sonraki);
   document.getElementById('onceki').addEventListener('click', onceki);
@@ -371,7 +479,6 @@
     if (e.key === 'ArrowLeft') onceki();
   });
 
-  // Telefonda parmakla kaydırma
   var baslangicX = 0;
   perde.addEventListener('touchstart', function (e) { baslangicX = e.changedTouches[0].clientX; });
   perde.addEventListener('touchend', function (e) {
@@ -379,7 +486,6 @@
     if (Math.abs(fark) > 50) { if (fark < 0) sonraki(); else onceki(); }
   });
 
-  // İLETİŞİM FORMU
   var form = document.getElementById('iletisim-formu');
   var durum = document.getElementById('form-durum');
   form.addEventListener('submit', function (e) {
