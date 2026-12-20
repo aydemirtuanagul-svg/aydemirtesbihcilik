@@ -67,7 +67,6 @@
   .urun .soz { margin-top: 14px; font-style: italic; color: var(--kehribar-koyu); border-top: 1px solid var(--kum); padding-top: 12px; }
   .urun .bak { display: block; margin-top: 10px; font-size: 0.9rem; color: var(--ceviz-acik); }
 
-  /* TOPLU KOLEKSİYON (Küçük 't' ile başlayan 15 FOTOĞRAF) */
   .toplu-galeri {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -131,7 +130,6 @@
   footer { background: var(--ceviz); color: var(--kum); text-align: center; padding: 36px 20px; font-size: 0.95rem; }
   footer a { color: #f1d9a8; text-decoration: none; }
 
-  /* FOTOĞRAF BÜYÜTME */
   .perde { display: none; position: fixed; inset: 0; background: rgba(40, 28, 18, 0.94); z-index: 1000; align-items: center; justify-content: center; flex-direction: column; padding: 20px; }
   .perde.acik { display: flex; }
   .perde-baslik { color: #f1d9a8; font-size: 1.2rem; margin-bottom: 12px; text-align: center; }
@@ -181,7 +179,7 @@
     <a class="btn hafif" href="#iletisim">Sipariş ver</a>
   </div>
   <div class="hero-gorsel">
-    <img src="orjinalkehribar1.jpg" alt="Orijinal kehribar tesbih" onerror="this.style.display='none'">
+    <img src="orjinalkehribar2.jpg" alt="Orijinal kehribar tesbih" onerror="this.style.display='none'">
   </div>
 </div>
 
@@ -206,7 +204,7 @@
 
       <button class="urun" type="button" data-galeri="kehribar">
         <div class="urun-foto">
-          <img src="orjinalkehribar1.jpg" alt="Orijinal kehribar tesbih" onerror="this.style.display='none'">
+          <img src="orjinalkehribar2.jpg" alt="Orijinal kehribar tesbih" onerror="this.style.display='none'">
           <span class="urun-sayi">2 fotoğraf</span>
         </div>
         <div class="urun-metin">
@@ -266,8 +264,8 @@
   <div class="cizgi"></div>
   <p class="alt-baslik">Küçük harfle başlayan 15 tesbih fotoğrafı bir arada — büyük görmek için herhangi birine dokunun</p>
   <div class="toplu-galeri">
-    <button class="toplu-kart" type="button" data-vitrin-index="0"><img src="orjinalkehribar1.jpg" alt="Orijinal kehribar 1" onerror="this.style.display='none'"><span class="toplu-etiket">01</span></button>
-    <button class="toplu-kart" type="button" data-vitrin-index="1"><img src="orjinalkehribar2.jpg" alt="Orijinal kehribar 2" onerror="this.style.display='none'"><span class="toplu-etiket">02</span></button>
+    <button class="toplu-kart" type="button" data-vitrin-index="0"><img src="orjinalkehribar2.jpg" alt="Orijinal kehribar 2" onerror="this.style.display='none'"><span class="toplu-etiket">01</span></button>
+    <button class="toplu-kart" type="button" data-vitrin-index="1"><img src="orjinalkehribar3.jpg" alt="Orijinal kehribar 3" onerror="this.style.display='none'"><span class="toplu-etiket">02</span></button>
     <button class="toplu-kart" type="button" data-vitrin-index="2"><img src="sıkmakehribar1.jpg" alt="Sıkma kehribar 1" onerror="this.style.display='none'"><span class="toplu-etiket">03</span></button>
     <button class="toplu-kart" type="button" data-vitrin-index="3"><img src="sıkmakehribar2.jpg" alt="Sıkma kehribar 2" onerror="this.style.display='none'"><span class="toplu-etiket">04</span></button>
     <button class="toplu-kart" type="button" data-vitrin-index="4"><img src="sıkmakehribar3.jpg" alt="Sıkma kehribar 3" onerror="this.style.display='none'"><span class="toplu-etiket">05</span></button>
@@ -343,7 +341,6 @@
     <div class="cizgi"></div>
     <p>Sipariş vermek, fiyat sormak veya yeni modelleri görmek için bizi arayın, Instagram'dan yazın ya da aşağıdaki formu doldurun.</p>
     <div class="iletisim-baglantilar">
-      <!-- Babanın gerçek numarasını tel: ve görünen metinde güncelle -->
       <a class="btn" href="tel:+905XXXXXXXXX">Telefonla ara</a>
       <a class="btn hafif" href="https://www.instagram.com/adnan_aydemir57" target="_blank" rel="noopener">Instagram'dan sipariş ver</a>
     </div>
@@ -389,7 +386,6 @@
   </p>
 </footer>
 
-<!-- FOTOĞRAF BÜYÜTME PENCERESİ -->
 <div class="perde" id="perde" role="dialog" aria-modal="true" aria-label="Fotoğraf görüntüleyici">
   <button class="kapat" id="kapat" type="button">Kapat</button>
   <div class="perde-baslik" id="perde-baslik"></div>
@@ -405,7 +401,7 @@
   var galeriler = {
     kehribar: {
       baslik: 'Orijinal kehribar',
-      fotolar: ['orjinalkehribar1.jpg', 'orjinalkehribar2.jpg']
+      fotolar: ['orjinalkehribar2.jpg', 'orjinalkehribar3.jpg']
     },
     sikma: {
       baslik: 'Sıkma kehribar',
@@ -424,7 +420,7 @@
     vitrin: {
       baslik: 'Vitrin Koleksiyonu (15 Fotoğraf)',
       fotolar: [
-        'orjinalkehribar1.jpg', 'orjinalkehribar2.jpg',
+        'orjinalkehribar2.jpg', 'orjinalkehribar3.jpg',
         'sıkmakehribar1.jpg', 'sıkmakehribar2.jpg', 'sıkmakehribar3.jpg', 'sıkmakehribar4.jpg',
         'taraftar.jpg', 'taraftar2.jpg', 'taraftar3.jpg', 'taraftar4.jpg',
         'tesbih3.jpg', 'tesbih6.jpg', 'tesbih7.jpg', 'tesbih8.jpg', 'tesbih9.jpg'
